@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEntry, render } from 'astro:content';
+
+const section = await getEntry('sections', 'the-other-stuff');
+const { Content } = await render(section);
+const { title, summary, links } = section.data;
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="article">
+    <h1 class="arttitle">{title}</h1>
+    {summary && <p class="artlead">{summary}</p>}
+    <div class="body"><Content /></div>
+    {links && links.length > 0 && (
+      <div class="linkrow">{links.map((l) => <a href={l.href}>{l.label} ↗</a>)}</div>
+    )}
+  </article>
+</BaseLayout>

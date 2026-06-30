@@ -1,0 +1,440 @@
+/* ===========================================================================
+   Design tokens — extracted verbatim from docs.newsystems.ca
+   Edit colors/fonts here in one place.
+   =========================================================================== */
+:root {
+  --bg: #000;
+  --ink: #eaeae8;
+  --mute: #9a9a95;
+  --faint: #74746f;
+  --body: #bdbdbb;                      /* paragraph ink, slightly under --ink */
+  --line: rgba(255, 255, 255, 0.14);    /* hairline borders */
+  --flag: #e3b24c;                      /* gold accent — reserved for emphasis / open items only */
+  --panel: #0a0a0a;                     /* image/frame backing */
+  --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --mono: "SF Mono", SFMono-Regular, ui-monospace, Menlo, Consolas, monospace;
+  --gx: 34px;                           /* left gutter — aligns content with the nav */
+
+  /* Type — four roles only: h1, h2, body, caption */
+  --t-h1: clamp(22px, 2.3vw, 26px);     /* sans, uppercase — page titles, wordmark */
+  --t-h2: 17px;                         /* sans, uppercase — sub-headings */
+  --t-body: 15px;                       /* sans, sentence case — all prose */
+  --t-caption: 11px;                    /* mono, uppercase — labels, meta, chrome */
+  --lh: 1.5;                            /* body line-height */
+
+  /* Spacing rhythm — keep it tight and shared */
+  --sp-1: 8px;
+  --sp-2: 12px;
+  --sp-3: 22px;
+  --sp-p: 10px;                         /* gap between paragraphs */
+  --sp-section: 42px;                   /* gap before a listing / divider */
+  --pt: 112px;                          /* content top offset — the title sits here on EVERY page */
+  --pt-wrap: 142px;                     /* same, once the header wraps (mobile) */
+
+  /* Widths — text runs to the end of the navbar; media can go wider */
+  --text-w: 531px;                      /* prose column: gutter → right edge of "Archive" */
+  --media-w: 1000px;                    /* media / tables / lists can extend further right */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+/* ---------------------------------------------------------------------------
+   Deck: full-height scroll-snap container, each child snaps like a page
+   --------------------------------------------------------------------------- */
+.deck {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+.deck::-webkit-scrollbar { width: 0; background: transparent; }
+
+/* persistent top-left header — monospace catalog nav + contact line */
+.siteheader {
+  position: fixed;
+  top: 28px;
+  left: var(--gx);
+  right: 40px;
+  z-index: 40;
+  font-family: var(--mono);
+  mix-blend-mode: difference;
+}
+.sitenav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 22px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.subbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.subbar a { color: var(--faint); text-decoration: none; transition: color 0.15s; }
+.subbar a:hover { color: var(--ink); }
+.subbar .loc { color: var(--faint); }
+.sitenav .brand {
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.14em;
+  margin-right: 4px;
+}
+.sitenav .item {
+  color: var(--mute);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.sitenav .item:hover,
+.sitenav .item.on { color: var(--ink); }
+
+/* a page */
+.slide {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: var(--pt) var(--gx) 72px;
+  display: flex;
+  flex-direction: column;
+}
+.slide.mid { justify-content: center; }
+.slide.tall { height: auto; min-height: 100vh; overflow: visible; }
+
+.slide .pg {
+  position: absolute;
+  bottom: 26px;
+  left: var(--gx);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Type
+   --------------------------------------------------------------------------- */
+/* h1 — sans, uppercase (page titles, wordmark) */
+h1, .arttitle {
+  font-weight: 400;
+  font-size: var(--t-h1);
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* h2 — sans, uppercase, a step down from h1 */
+h2, .body h2 {
+  font-weight: 400;
+  font-size: var(--t-h2);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* body — sans, sentence case (all prose) */
+p {
+  font-size: var(--t-body);
+  line-height: var(--lh);
+  color: var(--body);
+  max-width: var(--text-w);
+}
+p + p { margin-top: var(--sp-p); }
+.w { color: var(--ink); }
+
+/* subtitle under a title — same as body text */
+h1 .sub {
+  display: block;
+  font-size: var(--t-body);
+  line-height: var(--lh);
+  color: var(--body);
+  margin-top: var(--sp-2);
+  letter-spacing: 0;
+  text-transform: none;
+  max-width: var(--text-w);
+}
+
+/* caption — mono, uppercase (labels, dates, meta, chrome) */
+.label, h1 .dateline {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--t-caption);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.label { color: var(--mute); margin-bottom: var(--sp-3); }
+h1 .dateline { color: var(--faint); margin-top: var(--sp-2); }
+
+/* ---------------------------------------------------------------------------
+   Cover + table of contents
+   --------------------------------------------------------------------------- */
+.slide.cover { justify-content: flex-start; }
+.toc { width: 100%; max-width: 560px; }
+.toc-label {
+  font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--faint); margin-bottom: 12px;
+}
+.toc a {
+  display: flex; align-items: baseline; gap: 18px; padding: 13px 4px;
+  border-top: 1px solid var(--line); text-decoration: none; color: inherit;
+  cursor: pointer; transition: padding-left 0.25s;
+}
+.toc a:last-child { border-bottom: 1px solid var(--line); }
+.toc a:hover { padding-left: 12px; }
+.toc .toc-n {
+  font-size: 11px; letter-spacing: 0.16em; color: var(--faint);
+  font-variant-numeric: tabular-nums; min-width: 2ch;
+}
+.toc .toc-t { font-size: clamp(14px, 1.4vw, 16px); color: var(--mute); transition: color 0.2s; }
+.toc a:hover .toc-t { color: var(--ink); }
+
+/* ---------------------------------------------------------------------------
+   Two-column "fit" slide: text left, board grid right (Work)
+   --------------------------------------------------------------------------- */
+.slide.fitslide {
+  flex-direction: row; align-items: center; justify-content: space-between;
+  gap: clamp(28px, 4vw, 64px); padding: 9vh 7vw;
+}
+.fit-text { flex: 0 1 auto; width: min(34%, 42ch); }
+.fit-text .label { margin-bottom: 20px; }
+.fit-text .intro { font-size: clamp(13.5px, 1.05vw, 16px); line-height: 1.75; color: var(--body); }
+.fit-text .intro + .intro { margin-top: 16px; }
+
+.board {
+  flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.5vh, 20px) clamp(14px, 1.4vw, 22px); width: min(68vh, 48vw);
+}
+.frame { margin: 0; min-width: 0; }
+.frame .ph {
+  width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: flex-end;
+  border: 1px solid var(--line); background: var(--panel);
+  padding: 12px; transition: border-color 0.25s;
+}
+.frame:hover .ph { border-color: rgba(255, 255, 255, 0.3); }
+.frame .ph .cap {
+  font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute);
+}
+.frame .meta { margin-top: 9px; font-size: 11px; letter-spacing: 0.1em; color: var(--faint); text-transform: uppercase; }
+
+/* ---------------------------------------------------------------------------
+   Numbered scope/services list (About / approach)
+   --------------------------------------------------------------------------- */
+.scopelist {
+  flex: 0 0 auto; width: min(52vw, 680px); height: min(72vh, 640px);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.scopeitem {
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 22px;
+  border-top: 1px solid var(--line); padding: 16px 0;
+}
+.scopeitem:last-child { border-bottom: 1px solid var(--line); }
+.scopeitem .sn {
+  grid-row: span 2; font-size: 11px; letter-spacing: 0.16em; color: var(--faint);
+  font-variant-numeric: tabular-nums; padding-top: 5px;
+}
+.scopeitem .st { font-size: clamp(16px, 1.7vw, 22px); color: var(--ink); letter-spacing: -0.01em; line-height: 1.2; }
+.scopeitem .sd { font-size: clamp(13px, 1.05vw, 15px); line-height: 1.6; color: var(--body); max-width: 54ch; }
+
+/* ---------------------------------------------------------------------------
+   Contact / credits grid (footer CTA)
+   --------------------------------------------------------------------------- */
+.credits-wrap { width: 100%; max-width: 720px; }
+.creditgrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 64px); margin-top: 4px; }
+.cgrp .ck { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
+.cgrp .cv { font-size: clamp(18px, 2vw, 25px); color: var(--ink); line-height: 1.35; font-weight: 400; }
+.cgrp .cv a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: border-color 0.25s, opacity 0.25s; }
+.cgrp .cv a:hover { border-color: var(--ink); opacity: 0.85; }
+.cgrp .cmeta { margin-top: 8px; font-size: 13.5px; color: var(--mute); line-height: 1.5; }
+
+/* a link that sits under a slide's intro text — mono nav-style */
+.morelink {
+  display: inline-block;
+  margin-top: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--t-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.morelink:hover { color: var(--ink); border-color: var(--ink); }
+
+.frame .frlink { display: block; text-decoration: none; }
+.frame img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+  border: 1px solid var(--line); background: var(--panel);
+}
+
+/* cover masthead footer (read-more + email) */
+.coverfoot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 26px; }
+.coveremail {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+  color: var(--faint); text-decoration: none; transition: color 0.2s;
+}
+.coveremail:hover { color: var(--ink); }
+
+/* arm summary section on the homepage */
+.slide.arm .armwrap { max-width: var(--text-w); }
+.slide.arm .label { margin-bottom: var(--sp-2); }
+.slide.arm .lead {
+  font-size: var(--t-body);
+  line-height: var(--lh);
+  color: var(--body);
+  max-width: none;
+}
+.slide.arm .morelink { margin-top: var(--sp-3); }
+
+/* lead line under a page title — same as body text */
+.artlead {
+  margin-top: var(--sp-2); max-width: var(--text-w);
+  font-size: var(--t-body); line-height: var(--lh); color: var(--body);
+}
+
+/* a landing page that carries a listing below its explainer */
+.article.wide { max-width: var(--media-w); }
+
+/* small monospace external-link row */
+.linkrow {
+  display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: var(--sp-3);
+  font-family: var(--mono); font-size: var(--t-caption); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.linkrow a { color: var(--mute); text-decoration: none; transition: color 0.15s; }
+.linkrow a:hover { color: var(--ink); }
+
+/* section label above a listing */
+.seclabel {
+  margin: var(--sp-section) 0 var(--sp-1); padding-top: var(--sp-2); border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: var(--t-caption); letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--faint);
+}
+
+/* photo gallery (new-stadium) */
+.photogrid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(10px, 1.2vw, 18px); margin-top: 18px;
+}
+.shot { margin: 0; min-width: 0; }
+.shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid var(--line); background: var(--panel); }
+.shot .ph {
+  width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: flex-end;
+  border: 1px solid var(--line); background: var(--panel); padding: 12px;
+}
+.shot .ph .cap { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+@media (max-width: 700px) { .photogrid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------------------------------------------------------------------------
+   Writing stream (legacy — unused after the arms restructure)
+   --------------------------------------------------------------------------- */
+.poststream { width: min(62vw, 760px); display: flex; flex-direction: column; }
+.poststream a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+  border-top: 1px solid var(--line); padding: 18px 4px; text-decoration: none;
+  color: inherit; transition: padding-left 0.25s;
+}
+.poststream a:last-of-type { border-bottom: 1px solid var(--line); }
+.poststream a:hover { padding-left: 10px; }
+.poststream .pt { font-size: clamp(15px, 1.6vw, 20px); color: var(--mute); transition: color 0.2s; }
+.poststream a:hover .pt { color: var(--ink); }
+.poststream .pd {
+  font-size: 11px; letter-spacing: 0.16em; color: var(--faint);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Article reading page (project / writing detail)
+   --------------------------------------------------------------------------- */
+.article { position: relative; max-width: var(--media-w); padding: var(--pt) var(--gx) 96px; }
+.backlink {
+  display: inline-block; margin-bottom: var(--sp-3); font-family: var(--mono); font-size: var(--t-caption);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); text-decoration: none;
+  transition: color 0.2s;
+}
+.backlink:hover { color: var(--ink); }
+.draftflag {
+  display: inline-block; margin-bottom: var(--sp-2); font-family: var(--mono); font-size: var(--t-caption);
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--flag);
+}
+/* .arttitle inherits the h1 rule */
+.metarow {
+  margin-top: var(--sp-2); font-family: var(--mono); font-size: var(--t-caption); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--faint);
+}
+.body { margin-top: var(--sp-3); max-width: var(--media-w); }
+.body p { font-size: var(--t-body); line-height: var(--lh); color: var(--body); max-width: var(--text-w); }
+.body p + p { margin-top: var(--sp-p); }
+.body h2 { margin: var(--sp-section) 0 var(--sp-2); }
+.body a {
+  color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line);
+  padding-bottom: 1px; transition: border-color 0.25s;
+}
+.body a:hover { border-color: var(--ink); }
+.body img { width: 100%; display: block; border: 1px solid var(--line); background: var(--panel); margin: 32px 0; }
+
+/* ---------------------------------------------------------------------------
+   Index list (all work / all writing)
+   --------------------------------------------------------------------------- */
+.indexwrap { position: relative; padding: var(--pt) var(--gx) 96px; max-width: var(--media-w); }
+.indexwrap .label { margin-bottom: 30px; }
+.indexlist { display: flex; flex-direction: column; }
+.indexlist a {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr) auto;
+  gap: 4px 32px; align-items: baseline; border-top: 1px solid var(--line);
+  padding: 14px 4px; text-decoration: none; color: inherit; transition: padding-left 0.25s;
+}
+.indexlist a:last-child { border-bottom: 1px solid var(--line); }
+.indexlist a:hover { padding-left: 12px; }
+.indexlist .ix-t { font-size: var(--t-body); color: var(--ink); }
+.indexlist .ix-draft { font-family: var(--mono); color: var(--flag); font-style: normal; font-size: 0.7em; letter-spacing: 0.1em; text-transform: uppercase; }
+.indexlist .ix-m { font-size: var(--t-body); color: var(--body); line-height: var(--lh); }
+.indexlist .ix-y { font-family: var(--mono); font-size: var(--t-caption); letter-spacing: 0.1em; color: var(--faint); font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .indexlist a { grid-template-columns: 1fr auto; }
+  .indexlist .ix-m { display: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive: collapse two-column slides to stacked
+   --------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .slide.fitslide {
+    flex-direction: column; align-items: flex-start; justify-content: flex-start;
+    height: auto; min-height: 100vh; overflow: visible; padding: 12vh 7vw 8vh;
+  }
+  .fit-text { width: 100%; max-width: 66ch; }
+  .board { width: 100%; }
+  .scopelist { width: 100%; height: auto; }
+  .creditgrid { grid-template-columns: 1fr; gap: 30px; }
+}
+
+/* When the header wraps to multiple rows, push content down to clear it. */
+@media (max-width: 720px) {
+  .slide,
+  .article,
+  .indexwrap { padding-top: var(--pt-wrap); }
+}

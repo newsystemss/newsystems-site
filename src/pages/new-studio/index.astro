@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEntry, getCollection, render } from 'astro:content';
+import { fmtYear } from '../../lib/format';
+
+const section = await getEntry('sections', 'new-studio');
+const { Content } = await render(section);
+const { title, summary, links } = section.data;
+
+const showDrafts = !import.meta.env.PROD;
+const projects = (await getCollection('projects'))
+  .filter((p) => showDrafts || !p.data.draft)
+  .sort(
+    (a, b) =>
+      (a.data.order ?? 99) - (b.data.order ?? 99) ||
+      (b.data.date?.getTime?.() ?? 0) - (a.data.date?.getTime?.() ?? 0),
+  );
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="article wide">
+    <h1 class="arttitle">{title}</h1>
+    {summary && <p class="artlead">{summary}</p>}
+    <div class="body"><Content /></div>
+    {links && links.length > 0 && (
+      <div class="linkrow">{links.map((l) => <a href={l.href}>{l.label} ↗</a>)}</div>
+    )}
+    <div class="seclabel">Projects</div>
+    <nav class="indexlist">
+      {projects.map((p) => (
+        <a href={`/new-studio/${p.id}`}>
+          <span class="ix-t">{p.data.title}{p.data.draft && <em class="ix-draft"> · draft</em>}</span>
+          <span class="ix-m">{p.data.role}</span>
+          <span class="ix-y">{fmtYear(p.data.date)}</span>
+        </a>
+      ))}
+    </nav>
+  </article>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEntry, getCollection } from 'astro:content';
+
+const home = await getEntry('sections', 'home');
+const { brand = 'New', tagline, dateline, email } = home.data;
+
+const showDrafts = !import.meta.env.PROD;
+const arms = (await getCollection('sections'))
+  .filter((s) => s.data.arm && (showDrafts || !s.data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const total = arms.length + 1;
+const pg = (i) => `${String(i).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+---
+
+<BaseLayout title={brand} description={tagline}>
+  <div class="deck">
+    <!-- 00 · OVERVIEW / MASTHEAD -->
+    <section class="slide cover" id="top">
+      <h1>
+        {brand}
+        {tagline && <span class="sub">{tagline}</span>}
+        {dateline && <span class="dateline">{dateline}</span>}
+      </h1>
+      <span class="pg">{pg(1)}</span>
+    </section>
+
+    <!-- ARMS · one overview section each -->
+    {arms.map((arm, i) => (
+      <section class="slide arm" id={arm.id}>
+        <div class="armwrap">
+          <div class="label">{arm.data.title}</div>
+          {arm.data.summary && <p class="lead">{arm.data.summary}</p>}
+          <a class="morelink" href={`/${arm.id}`}>Enter →</a>
+        </div>
+        <span class="pg">{pg(i + 2)}</span>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

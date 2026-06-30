@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEntry, getCollection, render } from 'astro:content';
+
+const section = await getEntry('sections', 'archive');
+const { Content } = await render(section);
+const { title, summary } = section.data;
+
+const showDrafts = !import.meta.env.PROD;
+const items = (await getCollection('archive'))
+  .filter((a) => showDrafts || !a.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article class="article wide">
+    <h1 class="arttitle">{title}</h1>
+    {summary && <p class="artlead">{summary}</p>}
+    <div class="body"><Content /></div>
+    <div class="seclabel">Contents</div>
+    <nav class="indexlist">
+      {items.map((a) => (
+        <a href={`/archive/${a.id}`}>
+          <span class="ix-t">{a.data.title}{a.data.draft && <em class="ix-draft"> · draft</em>}</span>
+          <span class="ix-m">{a.data.summary}</span>
+          <span class="ix-y"></span>
+        </a>
+      ))}
+    </nav>
+  </article>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { fmtDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const showDrafts = !import.meta.env.PROD;
+  const posts = (await getCollection('posts')).filter(
+    (p) => showDrafts || !p.data.draft,
+  );
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, date, summary, draft } = entry.data;
+---
+
+<BaseLayout title={`${title} · Research`} description={summary}>
+  <article class="article">
+    {draft && <span class="draftflag">Draft</span>}
+    <h1 class="arttitle">{title}</h1>
+    <div class="metarow">{fmtDate(date)}</div>
+    <div class="body"><Content /></div>
+  </article>
+</BaseLayout>

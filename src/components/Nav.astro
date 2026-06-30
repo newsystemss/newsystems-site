@@ -1,0 +1,35 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+
+const showDrafts = !import.meta.env.PROD;
+const items = (await getCollection('sections'))
+  .filter((s) => s.id !== 'home' && (showDrafts || !s.data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const home = await getEntry('sections', 'home');
+const email = home?.data.email;
+const location = home?.data.location;
+
+const here = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isOn = (href) => here === href || here.startsWith(href + '/');
+---
+
+<header class="siteheader">
+  <nav class="sitenav">
+    <a class={`brand${here === '/' ? ' on' : ''}`} href="/">New</a>
+    {items.map((s) => {
+      const href = `/${s.id}`;
+      return (
+        <a class={`item${isOn(href) ? ' on' : ''}`} href={href}>
+          <span class="nm">{s.data.nav ?? s.data.title}</span>
+        </a>
+      );
+    })}
+  </nav>
+  {(email || location) && (
+    <div class="subbar">
+      {email && <a href={`mailto:${email}`}>{email}</a>}
+      {location && <span class="loc">{location}</span>}
+    </div>
+  )}
+</header>
