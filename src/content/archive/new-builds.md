@@ -2,10 +2,8 @@
 title: New Builds
 nav: New Builds
 order: 2
-summary: The tools and software we build to make everything else. (Placeholder — confirm what New Builds is.)
+summary: A multidisciplinary hackathon combining intensive project development with team formation inspired by the NBA Draft.
 draft: false
 ---
 
-New Builds.
-
-Placeholder copy: a guess at this corner of the archive. Replace the summary and this body with the real description.
+New Builds is a multidisciplinary hackathon that combines intensive project development with new team formation mechanics inspired by the NBA Draft.

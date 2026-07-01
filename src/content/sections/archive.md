@@ -7,3 +7,5 @@ draft: false
 ---
 
 The archive holds the one-off corners of the company: New Demos and New Builds.
+
+::list{collection=archive label="Contents"}

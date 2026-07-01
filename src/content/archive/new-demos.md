@@ -2,10 +2,8 @@
 title: New Demos
 nav: New Demos
 order: 1
-summary: Experiments and works in progress, released early. (Placeholder — confirm what New Demos is.)
+summary: An event series in Toronto showcasing unique creations in art, technology, games, food, and more.
 draft: false
 ---
 
-New Demos.
-
-Placeholder copy: a guess at this corner of the archive. Replace the summary and this body with the real description.
+New Demos is an event series in Toronto that showcases unique creations in art, technology, games, food, and more.

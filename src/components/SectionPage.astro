@@ -1,0 +1,19 @@
+---
+// Generic renderer for any section/nav page: title + lead + body.
+// All grids, galleries and collection tables live in the body via directives,
+// so there is no per-page rendering code.
+import { render } from 'astro:content';
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, links } = entry.data;
+---
+
+<article class="article wide">
+  <h1 class="arttitle">{title}</h1>
+  {summary && <p class="artlead">{summary}</p>}
+  <div class="body"><Content /></div>
+  {links && links.length > 0 && (
+    <div class="linkrow">{links.map((l) => <a href={l.href}>{l.label} ↗</a>)}</div>
+  )}
+</article>

@@ -3,20 +3,22 @@ title: New Stadium
 nav: New Stadium
 order: 2
 arm: true
-summary: A space for live work and gatherings. (Placeholder — confirm what New Stadium is.)
+summary: Our physical space at 83 Walnut Avenue, Toronto. A collaborative third space for creatives, technologists, and academics to run their own events.
 links:
   - label: Visit
     href: https://example.com
-photos:
-  - caption: photo 01
-  - caption: photo 02
-  - caption: photo 03
-  - caption: photo 04
-  - caption: photo 05
-  - caption: photo 06
 draft: false
 ---
 
-New Stadium.
+New Stadium is our physical space located at 83 Walnut Avenue, Toronto.
 
-Placeholder explainer: I was not sure what this arm is. Replace this copy, the summary, and swap the placeholder tiles below for real photos.
+It is a collaborative third space in which we invite creatives, technologists, and academics to host and conduct their own events and programming.
+
+:::gallery
+![[stadium-01.jpg|Photo 01]]
+![[stadium-02.jpg|Photo 02]]
+![[stadium-03.jpg|Photo 03]]
+![[stadium-04.jpg|Photo 04]]
+![[stadium-05.jpg|Photo 05]]
+![[stadium-06.jpg|Photo 06]]
+:::

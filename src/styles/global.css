@@ -334,7 +334,25 @@ h1 .dateline { color: var(--faint); margin-top: var(--sp-2); }
   text-transform: uppercase; color: var(--faint);
 }
 
-/* photo gallery (new-stadium) */
+/* media blocks driven from the body via directives */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 1fr);
+  gap: clamp(10px, 1.2vw, 18px);
+  margin: var(--sp-3) 0;
+  max-width: var(--media-w);
+}
+.media-single { margin: var(--sp-3) 0; max-width: var(--media-w); }
+.media-single img { width: 100%; display: block; border: 1px solid var(--line); background: var(--panel); }
+.media-single .ph {
+  width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: flex-end;
+  border: 1px solid var(--line); background: var(--panel); padding: 12px;
+}
+.media-single .ph .cap { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+.media-video { width: 100%; display: block; border: 1px solid var(--line); background: #000; }
+@media (max-width: 700px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+
+/* photo gallery (legacy frontmatter grid — unused) */
 .photogrid {
   display: grid; grid-template-columns: repeat(3, 1fr);
   gap: clamp(10px, 1.2vw, 18px); margin-top: 18px;
@@ -390,10 +408,10 @@ h1 .dateline { color: var(--faint); margin-top: var(--sp-2); }
 .body p + p { margin-top: var(--sp-p); }
 .body h2 { margin: var(--sp-section) 0 var(--sp-2); }
 .body a {
-  color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line);
-  padding-bottom: 1px; transition: border-color 0.25s;
+  color: var(--body); text-decoration: none; border-bottom: 1px solid var(--line);
+  padding-bottom: 1px; transition: color 0.25s, border-color 0.25s;
 }
-.body a:hover { border-color: var(--ink); }
+.body a:hover { color: var(--ink); border-color: var(--ink); }
 .body img { width: 100%; display: block; border: 1px solid var(--line); background: var(--panel); margin: 32px 0; }
 
 /* ---------------------------------------------------------------------------
@@ -409,7 +427,8 @@ h1 .dateline { color: var(--faint); margin-top: var(--sp-2); }
 }
 .indexlist a:last-child { border-bottom: 1px solid var(--line); }
 .indexlist a:hover { padding-left: 12px; }
-.indexlist .ix-t { font-size: var(--t-body); color: var(--ink); }
+.indexlist a:hover .ix-t { color: var(--ink); }
+.indexlist .ix-t { font-size: var(--t-body); color: var(--body); transition: color 0.2s; }
 .indexlist .ix-draft { font-family: var(--mono); color: var(--flag); font-style: normal; font-size: 0.7em; letter-spacing: 0.1em; text-transform: uppercase; }
 .indexlist .ix-m { font-size: var(--t-body); color: var(--body); line-height: var(--lh); }
 .indexlist .ix-y { font-family: var(--mono); font-size: var(--t-caption); letter-spacing: 0.1em; color: var(--faint); font-variant-numeric: tabular-nums; }

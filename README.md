@@ -1,12 +1,29 @@
-# New (prototype)
+# New
 
-A static site for New, a company of several arms (a studio, a show, and more).
-Content is written as Obsidian-style markdown notes, so the whole team can read,
-write, and publish from inside Obsidian. No database, no server.
+The website for **New**, a media company focused on revealing depth. We take
+subjects the world thinks it already understands and show them in ways that make
+you feel like you are seeing them for the first time.
 
-Styling is lifted from the New Systems brief tool (docs.newsystems.ca): black
-background, light Arial headings, hairline rules, gold accent reserved for
-emphasis. The top-left nav uses a small monospace catalog treatment.
+The site is a static Astro build. All content is written as Obsidian markdown, so
+the whole team can read, write, and publish from an Obsidian vault (this repo).
+No CMS, no database. Styling is editorial and cinematic: black background, a small
+monospace catalog nav, light sans body, hairline rules.
+
+> For the full canonical spec (structure, type and color tokens, media rules,
+> conventions every change must follow), see [CLAUDE.md](./CLAUDE.md). This README
+> is the overview and the day-to-day editing guide.
+
+## The arms
+
+New is a company of several arms. The site is a front door to each.
+
+| Arm | What it is |
+|-----|-----------|
+| **New Studio** | Works directly with individuals and companies at the frontier of their domains, helping them express their vision through filmmaking. |
+| **New Stadium** | Our physical space at 83 Walnut Avenue, Toronto. A collaborative third space where creatives, technologists, and academics host their own events and programming. |
+| **The Other Stuff** | Long-form conversations exploring the modern world and different sides of interesting people, hosted by @internetVin. The Other Stuff Podcast. |
+| **Research** | Writing, notes, and essays. |
+| **Archive** | Older and one-off work: New Demos (a Toronto event series showcasing art, technology, games, food, and more) and New Builds (a multidisciplinary hackathon with team formation inspired by the NBA Draft). |
 
 ## Run it
 
@@ -19,139 +36,118 @@ npm run build    # static output to ./dist
 ## Site map
 
 ```
-New (home, /)            company + arms overview (masthead)
-New Studio  /new-studio  explainer + links + projects   -> project page each
-New Stadium /new-stadium explainer + links + photos
-The Other Stuff          standalone page
-Research    /research    explainer + writing posts       -> post page each
-Archive     /archive     New Demos + New Builds           -> page each
+New (home, /)            company + arms overview
+New Studio  /new-studio  filmmaking work + Projects
+New Stadium /new-stadium the space + Photos
+The Other Stuff          the podcast
+Research    /research    Writing
+Archive     /archive     New Demos + New Builds
 ```
 
-The top-left nav lists the six sections; the active one brightens.
+The top-left nav lists the six sections. Projects, posts, and archive items each
+get their own page under the relevant section.
 
-## How content works
+## Editing content
 
-The repo is the Obsidian vault. Open this whole folder as a vault in Obsidian.
-Everything you edit lives under `src/content/`, split into four kinds of note:
+The repo is the Obsidian vault. Open this folder as a vault in Obsidian.
+Everything you edit lives under `src/content/`:
 
 ```
 src/content/
-  sections/      top-level nav pages (one note each)
-    home.md             -> the homepage masthead + overview
-    new-studio.md       -> /new-studio   (arm)
-    new-stadium.md      -> /new-stadium  (arm)
-    the-other-stuff.md  -> /the-other-stuff (arm)
-    research.md         -> /research     (intro for the posts list)
-    archive.md          -> /archive      (intro for the archive list)
-  projects/      one note per project -> /new-studio/<slug>
-  posts/         one note per post    -> /research/<slug>
-  archive/       new-demos.md, new-builds.md -> /archive/<slug>
+  sections/      one note per nav page (home, new-studio, new-stadium,
+                 the-other-stuff, research, archive)
+  projects/      one note per project  -> /new-studio/<slug>
+  posts/         one note per post     -> /research/<slug>
+  archive/       new-demos, new-builds -> /archive/<slug>
 ```
 
-The filename is the URL slug. Nav and list order are set by `order`.
+The filename is the URL slug. `order` sets the order. Text goes in the body,
+metadata in the frontmatter.
 
-### Section frontmatter
-
-A nav section (`sections/`):
+### Frontmatter (metadata only)
 
 ```yaml
 ---
 title: New Studio          # page + section heading
-nav: New Studio            # nav label (optional; defaults to title)
-order: 1                   # position in the nav
-arm: true                  # featured as an "arm" on the homepage overview
+nav: New Studio            # nav label (optional)
+order: 1                   # position in nav / lists
+arm: true                  # feature on the homepage overview
 summary: One line shown on the homepage and under the page title.
-links:                     # optional external links row
+links:                     # optional external link row
   - { label: Instagram, href: https://instagram.com }
-draft: false
----
-
-Explainer body in markdown.
-```
-
-`home.md` adds masthead fields: `brand`, `tagline`, `dateline`, `email`.
-`new-stadium.md` adds a `photos:` list (`- { caption: ..., src: /images/... }`);
-omit `src` to render a placeholder tile.
-
-### Project / post / archive frontmatter
-
-```yaml
-# projects/<slug>.md
----
-title: The Bazaar
-role: Animation · 2026     # shown as the project meta line
-date: 2026-03-01
-summary: One line for the listing.
-order: 1
-draft: false
+draft: false               # true hides it from the live site
 ---
 ```
 
-Posts use `title`, `date`, `summary`, `draft`. Archive items use `title`,
-`order`, `summary`, `draft`.
+Projects add `role` and `date`. `home` adds `brand`, `tagline`, `email`,
+`location`.
 
-### Add things
+### Media and tables go in the body
 
-- New arm/nav page: add a note to `sections/` with `title` + `order` (+ `arm: true`
-  to feature it on the homepage).
-- New project: add a note to `projects/`. It lists on `/new-studio` and gets its
-  own page automatically.
-- New post: add a note to `posts/`. Lists on `/research`.
+Nothing about layout lives in frontmatter. Write it in the note body:
 
-After adding a brand new note, restart `npm run dev` once so the nav and the
-`[[wikilink]]` map pick it up.
+```
+![[photo.jpg]]                     a single image
+![[photo.jpg|A caption]]           captioned
+![[clip.mp4]]                      a video
+
+:::gallery                         a responsive grid of embeds
+![[stadium-01.jpg]]
+![[stadium-02.jpg]]
+:::
+
+:::gallery{cols=2}                 force a column count
+
+::list{collection=projects label="Projects"}   drop a collection's table inline
+::list{collection=posts label="Writing"}
+::list{collection=archive label="Contents"}
+```
+
+Images resolve from `public/images/`. An embed whose file is not there yet shows a
+labelled placeholder tile, so a gallery is useful before the photos land.
 
 ### Linking between notes
 
-Use Obsidian wikilinks. They resolve to the right page by filename:
+Obsidian wikilinks resolve to the right page by filename:
 
-- `[[new-studio]]` links to `/new-studio`, shown as "New Studio"
+- `[[new-studio]]` links to `/new-studio`
 - `[[the-other-stuff|the show]]` links there but shows "the show"
 
-After adding a brand new note, restart `npm run dev` once so the link map
-registers it.
+### Adding and drafting
 
-### Drafts
-
-Set `draft: true` to keep a note off the live site. Drafts still show while
-running `npm run dev`, so you can preview your own work. The production build
-drops them. Set `draft: false` to publish.
-
-### Images
-
-Put images in `public/images/` and reference them as `/images/<file>` in the
-body (`![alt](/images/<file>)`). A later pass can wire up Obsidian's
-`![[file.png]]` attachment embeds directly.
+- Add a project, post, or archive item: drop a new `.md` file in the folder. It
+  lists automatically (where a `::list` for that collection appears) and gets its
+  own page.
+- After adding a brand new file, restart `npm run dev` once so the nav and links
+  register it.
+- `draft: true` keeps a note off the live site but visible in `npm run dev`.
 
 ## Publishing (team flow)
 
 1. Edit notes in Obsidian.
-2. Use the Obsidian Git community plugin to commit and push from inside Obsidian
-   (no terminal). Push to the `main` branch.
-3. A push to `main` triggers a Netlify build (`npm run build`) and deploys
-   `./dist`.
+2. Use the Obsidian Git plugin: run "Commit-and-sync". No terminal needed.
+3. The push to `main` triggers a Netlify build and deploy.
 
-To set up Obsidian Git: Settings > Community plugins > Browse > "Obsidian Git" >
-Install > Enable. The folder is already a git repo (no remote yet).
+Netlify is not connected yet. To wire it: import the GitHub repo, set build command
+`npm run build` and publish directory `dist`.
 
 ## Structure
 
 ```
 src/
-  content/            # the vault (this is what you edit)
-    sections/ projects/ posts/ archive/
-  content.config.ts   # collection schemas (fields + draft flag)
-  components/Nav.astro # top-left monospace catalog nav
+  content/            the vault: sections, projects, posts, archive
+  content.config.ts   collection schemas
+  components/         Nav, SectionPage
   layouts/BaseLayout.astro
-  pages/
-    index.astro            # home: masthead + one overview section per arm
-    new-studio/index + [slug]
-    new-stadium/index
-    the-other-stuff
-    research/index + [slug]
-    archive/index + [slug]
-  lib/format.ts       # date helpers
-  styles/global.css   # design tokens + all layout
-remark-wikilinks.mjs  # [[wikilink]] -> route resolver
-astro.config.mjs      # builds the slug map, wires the wikilink plugin
+  pages/              home deck + section pages + detail pages
+  lib/format.ts       date helpers
+  styles/global.css   all design tokens and layout
+remark-blocks.mjs     body directives (gallery, list, embeds)
+remark-wikilinks.mjs  [[wikilink]] resolver
+astro.config.mjs      slug map + remark plugins
 ```
+
+## Notes
+
+- Static Astro site, Obsidian-authored, published via Obsidian Git to Netlify.
+- Repo: `newsystemss/newsystems-site`.

@@ -1,5 +1,5 @@
 {
-  "name": "new-systems-prototype",
+  "name": "newsystems-site",
   "type": "module",
   "version": "0.0.1",
   "private": true,
@@ -9,6 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "astro": "^5.0.0",
+    "remark-directive": "^4.0.0"
   }
 }

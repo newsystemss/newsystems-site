@@ -2,8 +2,10 @@
 title: Research
 nav: Research
 order: 4
-summary: Writing and notes from across the company.
+summary: Writing, notes, and essays.
 draft: false
 ---
 
-Research is where our writing lives: notes, essays, and thinking in progress. Posts are listed below.
+Writing, notes, and essays from across the company.
+
+::list{collection=posts label="Writing"}

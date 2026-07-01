@@ -3,13 +3,13 @@ title: New Studio
 nav: New Studio
 order: 1
 arm: true
-summary: The studio. Documentary, animation, and design made for outside perspective.
+summary: We help individuals and companies at the frontier of their domains express their vision through filmmaking.
 links:
   - label: Instagram
     href: https://instagram.com
 draft: false
 ---
 
-New Studio is the filmmaking and design arm. Documentary, animation, and the briefs that shape them.
+New Studio works directly with individuals and companies that we believe are at the frontier of their respective domains. We help them express their vision through filmmaking.
 
-Placeholder explainer copy. Selected projects are listed below.
+::list{collection=projects label="Projects"}

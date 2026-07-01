@@ -3,13 +3,13 @@ title: The Other Stuff
 nav: The Other Stuff
 order: 3
 arm: true
-summary: The show. Long conversations with people who make things.
+summary: Long-form conversations exploring the modern world and different sides of interesting people, hosted by @internetVin.
 links:
-  - label: Listen
+  - label: The Other Stuff Podcast
     href: https://example.com
 draft: false
 ---
 
-The Other Stuff is the show: long conversations with technocreatives, people whose relationship with their tools reveals something about the world.
+Long-form conversations that explore the development of the modern world and different sides of interesting people, hosted by @internetVin.
 
-Placeholder copy. Replace with the real description, and link episodes or guests here.
+To learn more, visit The Other Stuff Podcast.

@@ -22,10 +22,6 @@ const sections = defineCollection({
     dateline: z.string().optional(),
     email: z.string().optional(),
     location: z.string().optional(),
-    // photo gallery (new-stadium):
-    photos: z
-      .array(z.object({ caption: z.string().optional(), src: z.string().optional() }))
-      .optional(),
   }),
 });
 

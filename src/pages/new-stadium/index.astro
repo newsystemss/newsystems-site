@@ -1,35 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getEntry, render } from 'astro:content';
+import SectionPage from '../../components/SectionPage.astro';
+import { getEntry } from 'astro:content';
 
-const section = await getEntry('sections', 'new-stadium');
-const { Content } = await render(section);
-const { title, summary, links, photos = [] } = section.data;
+const entry = await getEntry('sections', 'new-stadium');
 ---
 
-<BaseLayout title={title} description={summary}>
-  <article class="article wide">
-    <h1 class="arttitle">{title}</h1>
-    {summary && <p class="artlead">{summary}</p>}
-    <div class="body"><Content /></div>
-    {links && links.length > 0 && (
-      <div class="linkrow">{links.map((l) => <a href={l.href}>{l.label} ↗</a>)}</div>
-    )}
-    {photos.length > 0 && (
-      <>
-        <div class="seclabel">Photos</div>
-        <div class="photogrid">
-          {photos.map((ph) => (
-            <figure class="shot">
-              {ph.src ? (
-                <img src={ph.src} alt={ph.caption ?? ''} />
-              ) : (
-                <div class="ph"><span class="cap">{ph.caption ?? 'photo'}</span></div>
-              )}
-            </figure>
-          ))}
-        </div>
-      </>
-    )}
-  </article>
+<BaseLayout title={entry.data.title} description={entry.data.summary}>
+  <SectionPage entry={entry} />
 </BaseLayout>

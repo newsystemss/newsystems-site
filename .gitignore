@@ -3,3 +3,7 @@ dist/
 .astro/
 .DS_Store
 *.log
+
+# Obsidian per-user layout (noise)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json

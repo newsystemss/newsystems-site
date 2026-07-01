@@ -1,5 +1,7 @@
 import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
+import remarkDirective from 'remark-directive';
+import remarkBlocks from './remark-blocks.mjs';
 import remarkWikilinks from './remark-wikilinks.mjs';
 
 // Build the slug -> route map for [[wikilinks]] by scanning content folders.
@@ -24,6 +26,10 @@ function slugMap() {
 export default defineConfig({
   server: { port: 4323 },
   markdown: {
-    remarkPlugins: [[remarkWikilinks, slugMap()]],
+    remarkPlugins: [
+      remarkDirective,
+      [remarkBlocks, { contentRoot: 'src/content', imageBase: '/images', publicDir: 'public' }],
+      [remarkWikilinks, slugMap()],
+    ],
   },
 });
