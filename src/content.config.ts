@@ -5,7 +5,7 @@ const linkItem = z.object({ label: z.string(), href: z.string() });
 
 // Top-level nav pages, one note each. The `home` note feeds the homepage
 // masthead; the rest are the nav items and their landing pages.
-//   home, new-studio, new-stadium, the-other-stuff, research, archive
+//   home, new-studio, the-other-stuff, research, archive
 const sections = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/sections' }),
   schema: z.object({

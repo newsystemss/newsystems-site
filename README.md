@@ -20,7 +20,6 @@ New is a company of several arms. The site is a front door to each.
 | Arm | What it is |
 |-----|-----------|
 | **New Studio** | Works directly with individuals and companies at the frontier of their domains, helping them express their vision through filmmaking. |
-| **New Stadium** | Our physical space at 83 Walnut Avenue, Toronto. A collaborative third space where creatives, technologists, and academics host their own events and programming. |
 | **The Other Stuff** | Long-form conversations exploring the modern world and different sides of interesting people, hosted by @internetVin. The Other Stuff Podcast. |
 | **Research** | Writing, notes, and essays. |
 | **Archive** | Older and one-off work: New Demos (a Toronto event series showcasing art, technology, games, food, and more) and New Builds (a multidisciplinary hackathon with team formation inspired by the NBA Draft). |
@@ -38,7 +37,6 @@ npm run build    # static output to ./dist
 ```
 New (home, /)            company + arms overview
 New Studio  /new-studio  filmmaking work + Projects
-New Stadium /new-stadium the space + Photos
 The Other Stuff          the podcast
 Research    /research    Writing
 Archive     /archive     New Demos + New Builds
@@ -54,7 +52,7 @@ Everything you edit lives under `src/content/`:
 
 ```
 src/content/
-  sections/      one note per nav page (home, new-studio, new-stadium,
+  sections/      one note per nav page (home, new-studio,
                  the-other-stuff, research, archive)
   projects/      one note per project  -> /new-studio/<slug>
   posts/         one note per post     -> /research/<slug>
@@ -92,8 +90,8 @@ Nothing about layout lives in frontmatter. Write it in the note body:
 ![[clip.mp4]]                      a video
 
 :::gallery                         a responsive grid of embeds
-![[stadium-01.jpg]]
-![[stadium-02.jpg]]
+![[photo-01.jpg]]
+![[photo-02.jpg]]
 :::
 
 :::gallery{cols=2}                 force a column count

@@ -32,7 +32,7 @@
   --pt-wrap: 142px;                     /* same, once the header wraps (mobile) */
 
   /* Widths — text runs to the end of the navbar; media can go wider */
-  --text-w: 531px;                      /* prose column: gutter → right edge of "Archive" */
+  --text-w: 424px;                      /* prose column: gutter → right edge of "Archive" */
   --media-w: 1000px;                    /* media / tables / lists can extend further right */
 }
 

@@ -30,7 +30,6 @@ rules, generous space.
 |----------|-----------|-------|
 | New (home) | Company overview + the arms | `/` |
 | New Studio | Works directly with individuals and companies at the frontier of their domains, helping them express their vision through filmmaking. Has Projects. | `/new-studio` |
-| New Stadium | The physical space at 83 Walnut Avenue, Toronto. A collaborative third space where creatives, technologists, and academics host their own events and programming. Has Photos. | `/new-stadium` |
 | The Other Stuff | Long-form conversations exploring the development of the modern world and different sides of interesting people, hosted by @internetVin. The Other Stuff Podcast. | `/the-other-stuff` |
 | Research | Writing, notes, and essays. Has Posts. | `/research` |
 | Archive | Older and one-off work. Holds New Demos and New Builds. | `/archive` |
@@ -42,7 +41,7 @@ Within the Archive:
 ## Invariant 1: page structure
 
 - **Persistent header** (fixed, top-left, `Nav.astro`): a row of monospace nav
-  items (New, New Studio, New Stadium, The Other Stuff, Research, Archive) with no
+  items (New, New Studio, The Other Stuff, Research, Archive) with no
   numbering, then a line directly below it with the email and location
   (`HELLO@NEWSYSTEMS.CA  TORONTO`). The active nav item brightens; it stays active
   on child routes.
@@ -54,7 +53,7 @@ Within the Archive:
 - **Homepage** (`src/pages/index.astro`): a scroll-snap deck. Slide 0 is the
   cover (wordmark + tagline). Then one top-aligned overview slide per arm flagged
   `arm: true`, each showing the arm name, its `summary`, and an `Enter ->` link.
-- **Section pages** (New Studio, New Stadium, The Other Stuff, Research, Archive)
+- **Section pages** (New Studio, The Other Stuff, Research, Archive)
   all render through one component, `SectionPage.astro`: title, lead (`summary`),
   then the body. There is NO per-page rendering logic. Grids and tables live in
   the body as directives (see Invariant 3).
@@ -67,7 +66,6 @@ Routes:
 /                         home (deck)
 /new-studio               section     ::list{collection=projects}
 /new-studio/<slug>        project detail
-/new-stadium              section     :::gallery
 /the-other-stuff          section
 /research                 section     ::list{collection=posts}
 /research/<slug>          post detail
@@ -114,7 +112,7 @@ rest at `--body` and brighten to `--ink` on hover.
 
 **Width model**
 - `--gx` (34px): the left gutter. All content left-aligns here, flush with the nav.
-- `--text-w` (531px): the prose column. It ends at the right edge of "Archive" in
+- `--text-w` (424px): the prose column. It ends at the right edge of "Archive" in
   the nav. All prose caps here.
 - `--media-w` (1000px): media, galleries, and tables extend wider, to the right of
   the text column. Page containers cap here.
@@ -142,7 +140,7 @@ needs a grid or a table, it goes in the body as a directive.
 The repo is the Obsidian vault. Content lives under `src/content/`:
 
 ```
-sections/   one note per nav page: home, new-studio, new-stadium,
+sections/   one note per nav page: home, new-studio,
             the-other-stuff, research, archive
 projects/   one note per project -> /new-studio/<slug>
 posts/      one note per post    -> /research/<slug>
@@ -180,6 +178,10 @@ nav and the wikilink map register it.
   need appears; reach for a Netlify Function only for an isolated dynamic bit.
 - GitHub repo: `newsystemss/newsystems-site`, pushed. This machine pushes via
   the `gh` account `t0mmytr1nh` (it has org access). `fr0mn3w` does not.
+- The live newsystems.ca is NOT this repo: it is served from `newsystemss/website`
+  (an Obsidian vault the team backs up with Obsidian Git, not cloned on this Mac).
+  New Stadium was removed from both on 2026-12-23 when New moved out of the space,
+  and brief.newsystems.ca (`new-stadium-brief`) now redirects to newsystems.ca.
 - Netlify: NOT connected yet. When wiring it: import the GitHub repo, build command
   `npm run build`, publish directory `dist`, deploy on push to `main`.
 
